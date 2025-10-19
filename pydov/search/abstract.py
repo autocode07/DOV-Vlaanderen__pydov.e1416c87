@@ -628,17 +628,17 @@ class AbstractSearch(AbstractCommon):
                                                 encoding='utf-8')
 
         if return_fields is None:
-            wfs_property_names = [
-                f['sourcefield'] for f in self._type.get_fields(
-                    source=('wfs',)).values() if not f.get(
-                    'wfs_injected', False)]
-        else:
             wfs_property_names = [self._map_df_wfs_source[i]
                                   for i in self._map_df_wfs_source
                                   if i.startswith('pkey')]
             wfs_property_names.extend([self._map_df_wfs_source[i]
                                        for i in self._map_df_wfs_source
                                        if i in return_fields])
+        else:
+            wfs_property_names = [
+                f['sourcefield'] for f in self._type.get_fields(
+                    source=('wfs',)).values() if not f.get(
+                    'wfs_injected', False)]
 
         wfs_property_names.extend(extra_wfs_fields)
         wfs_property_names = list(set(wfs_property_names))

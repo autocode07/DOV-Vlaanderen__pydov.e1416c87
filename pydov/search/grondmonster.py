@@ -34,8 +34,8 @@ class GrondmonsterSearch(AbstractSearch):
 
     def _init_namespace(self):
         """Initialise the WFS namespace associated with the layer."""
-        if GrondmonsterSearch.__wfs_namespace is None:
-            GrondmonsterSearch.__wfs_namespace = self._get_namespace()
+        """TODO: Implement this function"""
+        pass
 
     def _init_fields(self):
         """Initialise the fields and their metadata available in this search

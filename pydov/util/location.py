@@ -338,7 +338,8 @@ class Disjoint(AbstractBinarySpatialFilter):
             filter.
 
         """
-        super(Disjoint, self).__init__('Disjoint', location)
+        """TODO: Implement this function"""
+        pass
 
 
 class Touches(AbstractBinarySpatialFilter):

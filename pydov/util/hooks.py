@@ -177,8 +177,8 @@ class SimpleStatusHook(AbstractHook):
             Permanent key of the requested object.
 
         """
-        with self.lock:
-            self._write_progress('c')
+        """TODO: Implement this function"""
+        pass
 
     def xml_downloaded(self, pkey_object):
         """When an XML document is downloaded from the DOV services,

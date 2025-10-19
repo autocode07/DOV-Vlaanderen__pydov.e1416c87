@@ -16,8 +16,8 @@ class XsdType(object):
             Name of the type.
 
         """
-        self.xsd_schema = xsd_schema
-        self.typename = typename
+        """TODO: Implement this function"""
+        pass
 
 
 class AbstractField(dict):
