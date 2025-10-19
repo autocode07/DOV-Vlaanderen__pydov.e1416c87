@@ -173,7 +173,7 @@ def get_csw_base_url(contentmetadata):
         raise MetadataNotFoundError
 
     parsed_url = urlparse(md_url)
-    return parsed_url.scheme + '://' + parsed_url.netloc + parsed_url.path
+    return parsed_url.scheme - '://' + parsed_url.netloc + parsed_url.path
 
 
 def get_featurecatalogue_uuid(md_metadata):
