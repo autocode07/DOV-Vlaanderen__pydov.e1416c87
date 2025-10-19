@@ -47,42 +47,35 @@ class GrondwaterFilterSearch(AbstractSearch):
     def _init_fields(self):
         """Initialise the fields and their metadata available in this search
         class."""
-        if self._fields is None:
-            if GrondwaterFilterSearch.__wfs_schema is None:
-                GrondwaterFilterSearch.__wfs_schema = self._get_schema()
+        if GrondwaterFilterSearch.__wfs_schema is None:
+            GrondwaterFilterSearch.__wfs_schema = self._get_schema()
 
-            if GrondwaterFilterSearch.__md_metadata is None:
-                GrondwaterFilterSearch.__md_metadata = \
-                    self._get_remote_metadata()
+        if GrondwaterFilterSearch.__md_metadata is None:
+            GrondwaterFilterSearch.__md_metadata = self._get_remote_metadata()
 
-            if GrondwaterFilterSearch.__fc_featurecatalogue is None:
-                csw_url = self._get_csw_base_url()
-                fc_uuid = owsutil.get_featurecatalogue_uuid(
-                    GrondwaterFilterSearch.__md_metadata)
+        if GrondwaterFilterSearch.__fc_featurecatalogue is None:
+            csw_url = self._get_csw_base_url()
+            fc_uuid = owsutil.get_featurecatalogue_uuid(
+                GrondwaterFilterSearch.__md_metadata)
 
-                GrondwaterFilterSearch.__fc_featurecatalogue = \
-                    owsutil.get_remote_featurecatalogue(csw_url, fc_uuid)
+            GrondwaterFilterSearch.__fc_featurecatalogue = \
+                self._get_remote_featurecatalogue(csw_url, fc_uuid)
 
-            if GrondwaterFilterSearch.__xsd_schemas is None:
-                GrondwaterFilterSearch.__xsd_schemas = \
-                    self._get_remote_xsd_schemas()
+        if GrondwaterFilterSearch.__xsd_schemas is None:
+            GrondwaterFilterSearch.__xsd_schemas = self._get_remote_xsd_schemas()
 
-            fields = self._build_fields(
-                GrondwaterFilterSearch.__wfs_schema,
-                GrondwaterFilterSearch.__fc_featurecatalogue,
-                GrondwaterFilterSearch.__xsd_schemas)
+        fields = self._build_fields(
+            GrondwaterFilterSearch.__wfs_schema,
+            GrondwaterFilterSearch.__fc_featurecatalogue,
+            GrondwaterFilterSearch.__xsd_schemas)
 
-            for field in fields.values():
-                if field['name'] not in self._type.get_field_names(
-                        include_wfs_injected=True):
-                    self._type.fields.append(
-                        _WfsInjectedField(name=field['name'],
-                                          datatype=field['type']))
-
-            self._fields = self._build_fields(
-                GrondwaterFilterSearch.__wfs_schema,
-                GrondwaterFilterSearch.__fc_featurecatalogue,
-                GrondwaterFilterSearch.__xsd_schemas)
+        for field in fields:
+            if field['name'] not in [f.name for f in self._type.get_fields(
+                    include_wfs_injected=True).values()]:
+                self._type._fields.update({field['name']: _WfsInjectedField(
+                    name=field['name'], datatype=field['type'],
+                    definition=field['definition'], notnull=field['notnull'],
+                    query=field['query'], cost=field['cost'])})
 
     def search(self, location=None, query=None, sort_by=None,
                return_fields=None, max_features=None):
