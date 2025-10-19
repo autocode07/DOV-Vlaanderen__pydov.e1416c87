@@ -137,10 +137,6 @@ def get_remote_metadata(contentmetadata):
     content = __get_remote_md(md_url)
     doc = etree.fromstring(content)
 
-    with warnings.catch_warnings():
-        warnings.filterwarnings("ignore", category=FutureWarning)
-        return MD_Metadata(doc)
-
 
 def get_csw_base_url(contentmetadata):
     """Get the CSW base url for the remote metadata associated with the
